@@ -1,0 +1,55 @@
+scripts para la base de datos
+
+
+CREATE DATABASE IF NOT EXISTS control_pasteles CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE control_pasteles;
+
+
+select * from pasteles
+
+select * from ingredientes
+
+select * from pastel_ingredientes
+
+
+
+-- 1. Tabla de Ingredientes (Catálogo)
+CREATE TABLE IF NOT EXISTS ingredientes (
+    id_ingrediente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    fecha_ingreso DATE NOT NULL,
+    fecha_vencimiento DATE NOT NULL,
+    estado TINYINT(1) DEFAULT 1 COMMENT '1 = Activo, 0 = Inactivo'
+) ENGINE=InnoDB;
+
+-- 2. Tabla de Pasteles (Maestro)
+CREATE TABLE IF NOT EXISTS pasteles (
+    id_pastel INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    preparado_por VARCHAR(100) NOT NULL,
+    fecha_creacion DATE NOT NULL,
+    fecha_vencimiento DATE NOT NULL,
+    estado TINYINT(1) DEFAULT 1 COMMENT '1 = Activo, 0 = Inactivo'
+) ENGINE=InnoDB;
+
+-- 3. Tabla Detalle de Pasteles e Ingredientes (Detalle / Relación M:N)
+CREATE TABLE IF NOT EXISTS pastel_ingredientes (
+    id_pastel_ingrediente INT AUTO_INCREMENT PRIMARY KEY,
+    id_pastel INT NOT NULL,
+    id_ingrediente INT NOT NULL,
+    cantidad DECIMAL(10, 2) NOT NULL,
+    unidad_medida VARCHAR(30) NOT NULL COMMENT 'Ej: gramos, unidades, ml, libras',
+    FOREIGN KEY (id_pastel) REFERENCES pasteles(id_pastel) ON DELETE CASCADE,
+    FOREIGN KEY (id_ingrediente) REFERENCES ingredientes(id_ingrediente)
+) ENGINE=InnoDB;
+
+
+
+
+
+
+
+update pasteles set estado=1 where id_pastel = 1
+
